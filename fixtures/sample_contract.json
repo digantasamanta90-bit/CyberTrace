@@ -1,0 +1,121 @@
+{
+  "scan_id": "ct_sample_0001",
+  "target_domain": "example.edu",
+  "scanned_at": "2026-12-18T07:35:00Z",
+  "mode": "fixture",
+  "summary": {
+    "total_nodes": 5,
+    "total_edges": 5,
+    "subdomains_found": 2,
+    "unique_ips": 1,
+    "unique_asns": 1,
+    "technologies_detected": 0,
+    "exposure_score": 15,
+    "risk_level": "Low"
+  },
+  "warnings": [
+    "Sample contract fixture loaded for Session 1 schema validation."
+  ],
+  "nodes": [
+    {
+      "id": "domain:example.edu",
+      "type": "domain",
+      "label": "example.edu",
+      "risk": "low",
+      "metadata": {
+        "registrar": "EDUCAUSE",
+        "created_date": "1998-04-12",
+        "expires_date": "2028-04-12",
+        "dnssec": false
+      }
+    },
+    {
+      "id": "subdomain:www.example.edu",
+      "type": "subdomain",
+      "label": "www.example.edu",
+      "risk": "info",
+      "metadata": {
+        "source": "crt.sh",
+        "http_status": 200,
+        "flags": []
+      }
+    },
+    {
+      "id": "subdomain:staging.example.edu",
+      "type": "subdomain",
+      "label": "staging.example.edu",
+      "risk": "high",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": "staging-app.example.edu",
+        "http_status": 403,
+        "flags": ["EXPOSED_ENV_KEYWORD"]
+      }
+    },
+    {
+      "id": "ip:104.21.44.12",
+      "type": "ip",
+      "label": "104.21.44.12",
+      "risk": "info",
+      "metadata": {
+        "version": 4,
+        "country": "US",
+        "is_cdn": true
+      }
+    },
+    {
+      "id": "asn:AS13335",
+      "type": "hosting",
+      "label": "Cloudflare, Inc. (AS13335)",
+      "risk": "info",
+      "metadata": {
+        "asn": "AS13335",
+        "org": "Cloudflare, Inc."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "domain:example.edu",
+      "target": "subdomain:www.example.edu",
+      "relation": "HAS_SUBDOMAIN"
+    },
+    {
+      "id": "e2",
+      "source": "domain:example.edu",
+      "target": "subdomain:staging.example.edu",
+      "relation": "HAS_SUBDOMAIN"
+    },
+    {
+      "id": "e3",
+      "source": "subdomain:www.example.edu",
+      "target": "ip:104.21.44.12",
+      "relation": "RESOLVES_TO"
+    },
+    {
+      "id": "e4",
+      "source": "subdomain:staging.example.edu",
+      "target": "ip:104.21.44.12",
+      "relation": "RESOLVES_TO"
+    },
+    {
+      "id": "e5",
+      "source": "ip:104.21.44.12",
+      "target": "asn:AS13335",
+      "relation": "HOSTED_BY"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "rule_id": "EXPOSED_SENSITIVE_SUBDOMAIN",
+      "severity": "high",
+      "points": 15,
+      "node_id": "subdomain:staging.example.edu",
+      "title": "Publicly Indexed Staging Subdomain",
+      "description": "Subdomain staging.example.edu appears in public Certificate Transparency logs and resolves externally.",
+      "remediation": "Restrict non-production environments behind a VPN or zero-trust access proxy and avoid exposing internal hostnames."
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "scan_id": "ct_demo_saas_cloud_app",
+  "target_domain": "cloudpulse-app.example",
+  "scanned_at": "2026-12-18T08:10:00Z",
+  "mode": "fixture",
+  "summary": {
+    "total_nodes": 18,
+    "total_edges": 27,
+    "subdomains_found": 4,
+    "unique_ips": 3,
+    "unique_asns": 2,
+    "technologies_detected": 5,
+    "exposure_score": 0,
+    "risk_level": "Low"
+  },
+  "warnings": [],
+  "nodes": [
+    {
+      "id": "domain:cloudpulse-app.example",
+      "type": "domain",
+      "label": "cloudpulse-app.example",
+      "risk": "low",
+      "metadata": {
+        "a": ["198.51.100.50", "198.51.100.51"],
+        "aaaa": [],
+        "mx": ["10 mx1.cloudpulse-app.example"],
+        "txt": ["v=spf1 include:_spf.cloudpulse-app.example -all"],
+        "ns": ["jade.ns.cloudflare.com", "noah.ns.cloudflare.com"],
+        "soa": ["jade.ns.cloudflare.com dns.cloudflare.com 2026121810"],
+        "has_spf": true,
+        "has_dmarc": true,
+        "created_date": "2022-05-18T00:00:00Z",
+        "expires_date": "2028-05-18T00:00:00Z",
+        "dnssec": true,
+        "status": ["clientDeleteProhibited", "clientTransferProhibited"],
+        "registrar": "Cloudflare, Inc.",
+        "http_status": 200,
+        "server_header": "cloudflare",
+        "security_headers": {
+          "strict-transport-security": true,
+          "content-security-policy": true,
+          "x-frame-options": true,
+          "x-content-type-options": true,
+          "referrer-policy": true,
+          "permissions-policy": true
+        },
+        "flags": []
+      }
+    },
+    {
+      "id": "registrar:cloudflare-inc",
+      "type": "registrar",
+      "label": "Cloudflare, Inc.",
+      "risk": "info",
+      "metadata": {
+        "name": "Cloudflare, Inc.",
+        "source": "rdap"
+      }
+    },
+    {
+      "id": "subdomain:app.cloudpulse-app.example",
+      "type": "subdomain",
+      "label": "app.cloudpulse-app.example",
+      "risk": "info",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": null,
+        "cnames": [],
+        "is_live": true,
+        "ips": ["203.0.113.70"],
+        "http_status": 200,
+        "page_title": "CloudPulse Workspace",
+        "flags": []
+      }
+    },
+    {
+      "id": "subdomain:api.cloudpulse-app.example",
+      "type": "subdomain",
+      "label": "api.cloudpulse-app.example",
+      "risk": "info",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": null,
+        "cnames": [],
+        "is_live": true,
+        "ips": ["198.51.100.50"],
+        "http_status": 200,
+        "flags": []
+      }
+    },
+    {
+      "id": "subdomain:docs.cloudpulse-app.example",
+      "type": "subdomain",
+      "label": "docs.cloudpulse-app.example",
+      "risk": "info",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": null,
+        "cnames": [],
+        "is_live": true,
+        "ips": ["203.0.113.70"],
+        "http_status": 200,
+        "page_title": "CloudPulse Docs",
+        "flags": []
+      }
+    },
+    {
+      "id": "subdomain:status.cloudpulse-app.example",
+      "type": "subdomain",
+      "label": "status.cloudpulse-app.example",
+      "risk": "info",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": null,
+        "cnames": [],
+        "is_live": true,
+        "ips": ["198.51.100.51"],
+        "http_status": 200,
+        "page_title": "CloudPulse Status",
+        "flags": []
+      }
+    },
+    {
+      "id": "ip:198.51.100.50",
+      "type": "ip",
+      "label": "198.51.100.50",
+      "risk": "info",
+      "metadata": {
+        "version": 4,
+        "country": "US",
+        "prefix": "198.51.100.0/24",
+        "is_cdn": true
+      }
+    },
+    {
+      "id": "ip:198.51.100.51",
+      "type": "ip",
+      "label": "198.51.100.51",
+      "risk": "info",
+      "metadata": {
+        "version": 4,
+        "country": "US",
+        "prefix": "198.51.100.0/24",
+        "is_cdn": true
+      }
+    },
+    {
+      "id": "ip:203.0.113.70",
+      "type": "ip",
+      "label": "203.0.113.70",
+      "risk": "info",
+      "metadata": {
+        "version": 4,
+        "country": "US",
+        "prefix": "203.0.113.0/24",
+        "is_cdn": true
+      }
+    },
+    {
+      "id": "asn:AS13335",
+      "type": "hosting",
+      "label": "Cloudflare, Inc. (AS13335)",
+      "risk": "info",
+      "metadata": {
+        "asn": "AS13335",
+        "org": "Cloudflare, Inc.",
+        "country": "US",
+        "is_cdn": true
+      }
+    },
+    {
+      "id": "asn:AS16509",
+      "type": "hosting",
+      "label": "Vercel Edge / AWS (AS16509)",
+      "risk": "info",
+      "metadata": {
+        "asn": "AS16509",
+        "org": "Vercel Edge / AWS",
+        "country": "US",
+        "is_cdn": true
+      }
+    },
+    {
+      "id": "cert:e7a12bc4998011f2",
+      "type": "ssl_cert",
+      "label": "Google Trust Services WE1 (cloudpulse-app.example)",
+      "risk": "info",
+      "metadata": {
+        "subject_cn": "cloudpulse-app.example",
+        "issuer_cn": "WE1",
+        "issuer_org": "Google Trust Services",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2027-03-10T00:00:00Z",
+        "days_until_expiry": 82,
+        "is_expired": false,
+        "is_self_signed": false,
+        "is_trusted": true,
+        "protocol_version": "TLSv1.3",
+        "cipher_suite": "TLS_AES_256_GCM_SHA384",
+        "san_domains": [
+          "cloudpulse-app.example",
+          "*.cloudpulse-app.example"
+        ],
+        "sha256_fingerprint": "e7a12bc4998011f20102030405060708090a0b0c0d0e0f101112131415161718"
+      }
+    },
+    {
+      "id": "cert:f08819c33d4200ab",
+      "type": "ssl_cert",
+      "label": "Let's Encrypt E5 (app.cloudpulse-app.example)",
+      "risk": "info",
+      "metadata": {
+        "subject_cn": "app.cloudpulse-app.example",
+        "issuer_cn": "E5",
+        "issuer_org": "Let's Encrypt",
+        "valid_from": "2026-12-05T00:00:00Z",
+        "valid_to": "2027-03-05T00:00:00Z",
+        "days_until_expiry": 77,
+        "is_expired": false,
+        "is_self_signed": false,
+        "is_trusted": true,
+        "protocol_version": "TLSv1.3",
+        "cipher_suite": "TLS_AES_128_GCM_SHA256",
+        "san_domains": [
+          "app.cloudpulse-app.example",
+          "docs.cloudpulse-app.example"
+        ],
+        "sha256_fingerprint": "f08819c33d4200ab0102030405060708090a0b0c0d0e0f101112131415161718"
+      }
+    },
+    {
+      "id": "tech:cloudflare",
+      "type": "technology",
+      "label": "Cloudflare",
+      "risk": "info",
+      "metadata": {
+        "category": "CDN / WAF",
+        "versions_seen": [],
+        "confidence": "high",
+        "evidence": "header:server, header:cf-ray"
+      }
+    },
+    {
+      "id": "tech:vercel",
+      "type": "technology",
+      "label": "Vercel",
+      "risk": "info",
+      "metadata": {
+        "category": "Hosting / PaaS",
+        "versions_seen": [],
+        "confidence": "high",
+        "evidence": "header:x-vercel-id"
+      }
+    },
+    {
+      "id": "tech:next-js",
+      "type": "technology",
+      "label": "Next.js",
+      "risk": "info",
+      "metadata": {
+        "category": "Frontend / JS",
+        "versions_seen": [],
+        "confidence": "high",
+        "evidence": "html, script"
+      }
+    },
+    {
+      "id": "tech:react",
+      "type": "technology",
+      "label": "React",
+      "risk": "info",
+      "metadata": {
+        "category": "Frontend / JS",
+        "versions_seen": [],
+        "confidence": "medium",
+        "evidence": "html"
+      }
+    },
+    {
+      "id": "tech:tailwind-css",
+      "type": "technology",
+      "label": "Tailwind CSS",
+      "risk": "info",
+      "metadata": {
+        "category": "Frontend / JS",
+        "versions_seen": [],
+        "confidence": "medium",
+        "evidence": "html"
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e_1", "source": "domain:cloudpulse-app.example", "target": "registrar:cloudflare-inc", "relation": "REGISTERED_WITH" },
+    { "id": "e_2", "source": "domain:cloudpulse-app.example", "target": "subdomain:app.cloudpulse-app.example", "relation": "HAS_SUBDOMAIN" },
+    { "id": "e_3", "source": "domain:cloudpulse-app.example", "target": "subdomain:api.cloudpulse-app.example", "relation": "HAS_SUBDOMAIN" },
+    { "id": "e_4", "source": "domain:cloudpulse-app.example", "target": "subdomain:docs.cloudpulse-app.example", "relation": "HAS_SUBDOMAIN" },
+    { "id": "e_5", "source": "domain:cloudpulse-app.example", "target": "subdomain:status.cloudpulse-app.example", "relation": "HAS_SUBDOMAIN" },
+
+    { "id": "e_6", "source": "domain:cloudpulse-app.example", "target": "ip:198.51.100.50", "relation": "RESOLVES_TO" },
+    { "id": "e_7", "source": "domain:cloudpulse-app.example", "target": "ip:198.51.100.51", "relation": "RESOLVES_TO" },
+    { "id": "e_8", "source": "subdomain:api.cloudpulse-app.example", "target": "ip:198.51.100.50", "relation": "RESOLVES_TO" },
+    { "id": "e_9", "source": "subdomain:status.cloudpulse-app.example", "target": "ip:198.51.100.51", "relation": "RESOLVES_TO" },
+    { "id": "e_10", "source": "subdomain:app.cloudpulse-app.example", "target": "ip:203.0.113.70", "relation": "RESOLVES_TO" },
+    { "id": "e_11", "source": "subdomain:docs.cloudpulse-app.example", "target": "ip:203.0.113.70", "relation": "RESOLVES_TO" },
+
+    { "id": "e_12", "source": "ip:198.51.100.50", "target": "asn:AS13335", "relation": "HOSTED_BY" },
+    { "id": "e_13", "source": "ip:198.51.100.51", "target": "asn:AS13335", "relation": "HOSTED_BY" },
+    { "id": "e_14", "source": "ip:203.0.113.70", "target": "asn:AS16509", "relation": "HOSTED_BY" },
+
+    { "id": "e_15", "source": "domain:cloudpulse-app.example", "target": "cert:e7a12bc4998011f2", "relation": "SECURED_BY" },
+    { "id": "e_16", "source": "subdomain:api.cloudpulse-app.example", "target": "cert:e7a12bc4998011f2", "relation": "SECURED_BY" },
+    { "id": "e_17", "source": "subdomain:status.cloudpulse-app.example", "target": "cert:e7a12bc4998011f2", "relation": "SECURED_BY" },
+    { "id": "e_18", "source": "subdomain:app.cloudpulse-app.example", "target": "cert:f08819c33d4200ab", "relation": "SECURED_BY" },
+    { "id": "e_19", "source": "subdomain:docs.cloudpulse-app.example", "target": "cert:f08819c33d4200ab", "relation": "SECURED_BY" },
+
+    { "id": "e_20", "source": "domain:cloudpulse-app.example", "target": "tech:cloudflare", "relation": "USES_TECH" },
+    { "id": "e_21", "source": "domain:cloudpulse-app.example", "target": "tech:next-js", "relation": "USES_TECH" },
+    { "id": "e_22", "source": "domain:cloudpulse-app.example", "target": "tech:react", "relation": "USES_TECH" },
+    { "id": "e_23", "source": "domain:cloudpulse-app.example", "target": "tech:tailwind-css", "relation": "USES_TECH" },
+    { "id": "e_24", "source": "subdomain:app.cloudpulse-app.example", "target": "tech:vercel", "relation": "USES_TECH" },
+    { "id": "e_25", "source": "subdomain:app.cloudpulse-app.example", "target": "tech:next-js", "relation": "USES_TECH" },
+    { "id": "e_26", "source": "subdomain:docs.cloudpulse-app.example", "target": "tech:vercel", "relation": "USES_TECH" },
+    { "id": "e_27", "source": "subdomain:api.cloudpulse-app.example", "target": "tech:cloudflare", "relation": "USES_TECH" }
+  ],
+  "findings": []
+}

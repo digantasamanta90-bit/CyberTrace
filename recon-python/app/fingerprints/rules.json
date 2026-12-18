@@ -1,0 +1,281 @@
+[
+  {
+    "name": "Nginx",
+    "category": "Web Server",
+    "headers": {
+      "server": "nginx(?:/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?"
+    }
+  },
+  {
+    "name": "Apache",
+    "category": "Web Server",
+    "headers": {
+      "server": "Apache(?:/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?"
+    }
+  },
+  {
+    "name": "LiteSpeed",
+    "category": "Web Server",
+    "headers": {
+      "server": "LiteSpeed(?:/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?"
+    }
+  },
+  {
+    "name": "Caddy",
+    "category": "Web Server",
+    "headers": {
+      "server": "\\bCaddy\\b"
+    }
+  },
+  {
+    "name": "Microsoft IIS",
+    "category": "Web Server",
+    "headers": {
+      "server": "Microsoft-IIS(?:/([0-9]+\\.[0-9]+))?"
+    }
+  },
+  {
+    "name": "OpenResty",
+    "category": "Web Server",
+    "headers": {
+      "server": "openresty(?:/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?"
+    }
+  },
+  {
+    "name": "Cloudflare",
+    "category": "CDN / WAF",
+    "headers": {
+      "server": "^cloudflare$",
+      "cf-ray": ".+"
+    },
+    "cookies": ["^__cf_bm$", "^cf_clearance$"]
+  },
+  {
+    "name": "Fastly",
+    "category": "CDN / WAF",
+    "headers": {
+      "x-served-by": "cache-",
+      "via": "varnish",
+      "fastly-io-info": ".+"
+    }
+  },
+  {
+    "name": "Akamai",
+    "category": "CDN / WAF",
+    "headers": {
+      "server": "AkamaiGHost",
+      "x-akamai-transformed": ".+"
+    }
+  },
+  {
+    "name": "AWS CloudFront",
+    "category": "CDN / WAF",
+    "headers": {
+      "via": "CloudFront",
+      "x-amz-cf-id": ".+",
+      "x-amz-cf-pop": ".+"
+    }
+  },
+  {
+    "name": "Sucuri",
+    "category": "CDN / WAF",
+    "headers": {
+      "server": "Sucuri/Cloudproxy",
+      "x-sucuri-id": ".+"
+    }
+  },
+  {
+    "name": "Vercel",
+    "category": "Hosting / PaaS",
+    "headers": {
+      "server": "^Vercel$",
+      "x-vercel-id": ".+"
+    }
+  },
+  {
+    "name": "Netlify",
+    "category": "Hosting / PaaS",
+    "headers": {
+      "server": "^Netlify$",
+      "x-nf-request-id": ".+"
+    }
+  },
+  {
+    "name": "GitHub Pages",
+    "category": "Hosting / PaaS",
+    "headers": {
+      "server": "^GitHub\\.com$",
+      "x-github-request-id": ".+"
+    }
+  },
+  {
+    "name": "Render",
+    "category": "Hosting / PaaS",
+    "headers": {
+      "x-render-origin-server": ".+"
+    }
+  },
+  {
+    "name": "Heroku",
+    "category": "Hosting / PaaS",
+    "headers": {
+      "via": "vegur"
+    }
+  },
+  {
+    "name": "React",
+    "category": "Frontend / JS",
+    "html": ["data-reactroot", "data-reactid", "__REACT_DEVTOOLS_GLOBAL_HOOK__"],
+    "scripts": ["react(?:\\.production\\.min|\\.development)?\\.js", "react-dom"]
+  },
+  {
+    "name": "Next.js",
+    "category": "Frontend / JS",
+    "headers": {
+      "x-powered-by": "Next\\.js(?:\\s+([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?"
+    },
+    "html": ["id=\"__NEXT_DATA__\"", "/_next/static/"],
+    "scripts": ["/_next/static/"]
+  },
+  {
+    "name": "Vue.js",
+    "category": "Frontend / JS",
+    "html": ["data-v-[a-f0-9]{6,}"],
+    "scripts": ["vue(?:\\.runtime)?(?:\\.min)?\\.js"]
+  },
+  {
+    "name": "Nuxt",
+    "category": "Frontend / JS",
+    "meta": {
+      "generator": "Nuxt(?:\\s+([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?"
+    },
+    "html": ["id=\"__NUXT__\"", "/_nuxt/"],
+    "scripts": ["/_nuxt/"]
+  },
+  {
+    "name": "Angular",
+    "category": "Frontend / JS",
+    "html": ["ng-version=\"([0-9]+\\.[0-9]+\\.[0-9]+)\"", "<app-root"],
+    "scripts": ["angular(?:\\.min)?\\.js"]
+  },
+  {
+    "name": "Tailwind CSS",
+    "category": "Frontend / JS",
+    "html": ["tailwindcss"],
+    "scripts": ["cdn\\.tailwindcss\\.com"]
+  },
+  {
+    "name": "Bootstrap",
+    "category": "Frontend / JS",
+    "html": ["bootstrap(?:\\.min)?\\.css"],
+    "scripts": ["bootstrap(?:\\.bundle)?(?:\\.min)?\\.js"]
+  },
+  {
+    "name": "jQuery",
+    "category": "Frontend / JS",
+    "scripts": ["jquery-([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)(?:\\.min)?\\.js", "jquery(?:\\.min)?\\.js"]
+  },
+  {
+    "name": "WordPress",
+    "category": "CMS / Platform",
+    "meta": {
+      "generator": "WordPress(?:\\s+([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?"
+    },
+    "html": ["/wp-content/", "/wp-includes/"],
+    "scripts": ["/wp-content/", "/wp-includes/"],
+    "cookies": ["^wordpress_", "^wp-settings-"]
+  },
+  {
+    "name": "Shopify",
+    "category": "CMS / Platform",
+    "headers": {
+      "x-shopify-stage": ".+",
+      "x-shopid": ".+"
+    },
+    "html": ["cdn\\.shopify\\.com", "Shopify\\.theme"],
+    "scripts": ["cdn\\.shopify\\.com"]
+  },
+  {
+    "name": "Drupal",
+    "category": "CMS / Platform",
+    "headers": {
+      "x-generator": "Drupal\\s*([0-9]+)?",
+      "x-drupal-cache": ".+"
+    },
+    "meta": {
+      "generator": "Drupal\\s*([0-9]+)?"
+    },
+    "html": ["Drupal\\.settings", "/sites/default/files/"]
+  },
+  {
+    "name": "Ghost",
+    "category": "CMS / Platform",
+    "headers": {
+      "x-powered-by": "Ghost"
+    },
+    "meta": {
+      "generator": "Ghost\\s*([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)?"
+    },
+    "html": ["/ghost/api/"]
+  },
+  {
+    "name": "Webflow",
+    "category": "CMS / Platform",
+    "meta": {
+      "generator": "Webflow"
+    },
+    "html": ["data-wf-site=", "website-files\\.com"],
+    "scripts": ["webflow(?:\\.[a-z0-9]+)?\\.js"]
+  },
+  {
+    "name": "Express",
+    "category": "Backend / Runtime",
+    "headers": {
+      "x-powered-by": "^Express$"
+    },
+    "cookies": ["^connect\\.sid$"]
+  },
+  {
+    "name": "PHP",
+    "category": "Backend / Runtime",
+    "headers": {
+      "x-powered-by": "PHP(?:/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?",
+      "server": "PHP(?:/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?"
+    },
+    "cookies": ["^PHPSESSID$"]
+  },
+  {
+    "name": "ASP.NET",
+    "category": "Backend / Runtime",
+    "headers": {
+      "x-powered-by": "ASP\\.NET",
+      "x-aspnet-version": "([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)"
+    },
+    "cookies": ["^ASP\\.NET_SessionId$", "^\\.AspNetCore\\."]
+  },
+  {
+    "name": "Django",
+    "category": "Backend / Runtime",
+    "cookies": ["^csrftoken$", "^sessionid$"],
+    "html": ["name=\"csrfmiddlewaretoken\""]
+  },
+  {
+    "name": "Ruby on Rails",
+    "category": "Backend / Runtime",
+    "headers": {
+      "x-runtime": "^[0-9]+\\.[0-9]+$"
+    },
+    "meta": {
+      "csrf-param": "^authenticity_token$"
+    },
+    "cookies": ["_session_id$"]
+  },
+  {
+    "name": "FastAPI",
+    "category": "Backend / Runtime",
+    "headers": {
+      "server": "^uvicorn$"
+    },
+    "html": ["SwaggerUIBundle", "/openapi\\.json"]
+  }
+]

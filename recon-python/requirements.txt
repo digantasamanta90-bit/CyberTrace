@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+httpx
+dnspython
+cryptography
+certifi
+python-whois
+pytest
+pytest-asyncio

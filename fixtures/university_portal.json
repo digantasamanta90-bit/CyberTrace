@@ -1,0 +1,458 @@
+{
+  "scan_id": "ct_demo_university_portal",
+  "target_domain": "northgate-univ.example",
+  "scanned_at": "2026-12-18T08:05:00Z",
+  "mode": "fixture",
+  "summary": {
+    "total_nodes": 24,
+    "total_edges": 34,
+    "subdomains_found": 6,
+    "unique_ips": 4,
+    "unique_asns": 2,
+    "technologies_detected": 8,
+    "exposure_score": 40,
+    "risk_level": "Moderate"
+  },
+  "warnings": [
+    "RDAP query for northgate-univ.example succeeded via EDUCAUSE registry."
+  ],
+  "nodes": [
+    {
+      "id": "domain:northgate-univ.example",
+      "type": "domain",
+      "label": "northgate-univ.example",
+      "risk": "medium",
+      "metadata": {
+        "a": ["192.0.2.10", "198.51.100.20"],
+        "aaaa": [],
+        "mx": ["10 mail.northgate-univ.example"],
+        "txt": ["v=spf1 include:_spf.northgate-univ.example ~all"],
+        "ns": ["ns1.northgate-univ.example", "ns2.northgate-univ.example"],
+        "soa": ["ns1.northgate-univ.example hostmaster.northgate-univ.example 2026121804"],
+        "has_spf": true,
+        "has_dmarc": false,
+        "created_date": "1997-09-02T00:00:00Z",
+        "expires_date": "2029-09-02T00:00:00Z",
+        "dnssec": true,
+        "status": ["clientTransferProhibited"],
+        "registrar": "EDUCAUSE",
+        "http_status": 200,
+        "server_header": "Apache",
+        "security_headers": {
+          "strict-transport-security": false,
+          "content-security-policy": false,
+          "x-frame-options": true,
+          "x-content-type-options": true,
+          "referrer-policy": true,
+          "permissions-policy": false
+        },
+        "flags": ["MISSING_EMAIL_SECURITY", "MISSING_SECURITY_HEADERS"]
+      }
+    },
+    {
+      "id": "registrar:educause",
+      "type": "registrar",
+      "label": "EDUCAUSE",
+      "risk": "info",
+      "metadata": {
+        "name": "EDUCAUSE",
+        "source": "rdap"
+      }
+    },
+    {
+      "id": "subdomain:portal.northgate-univ.example",
+      "type": "subdomain",
+      "label": "portal.northgate-univ.example",
+      "risk": "info",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": null,
+        "cnames": [],
+        "is_live": true,
+        "ips": ["198.51.100.20"],
+        "http_status": 200,
+        "page_title": "Northgate Student Portal",
+        "flags": []
+      }
+    },
+    {
+      "id": "subdomain:library.northgate-univ.example",
+      "type": "subdomain",
+      "label": "library.northgate-univ.example",
+      "risk": "info",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": null,
+        "cnames": [],
+        "is_live": true,
+        "ips": ["192.0.2.10"],
+        "http_status": 200,
+        "page_title": "Northgate Digital Library",
+        "flags": []
+      }
+    },
+    {
+      "id": "subdomain:lms.northgate-univ.example",
+      "type": "subdomain",
+      "label": "lms.northgate-univ.example",
+      "risk": "info",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": null,
+        "cnames": [],
+        "is_live": true,
+        "ips": ["192.0.2.11"],
+        "http_status": 200,
+        "page_title": "Northgate Learning Management",
+        "flags": []
+      }
+    },
+    {
+      "id": "subdomain:admissions.northgate-univ.example",
+      "type": "subdomain",
+      "label": "admissions.northgate-univ.example",
+      "risk": "info",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": null,
+        "cnames": [],
+        "is_live": true,
+        "ips": ["198.51.100.20"],
+        "http_status": 200,
+        "page_title": "Northgate Admissions",
+        "flags": []
+      }
+    },
+    {
+      "id": "subdomain:test-exam.northgate-univ.example",
+      "type": "subdomain",
+      "label": "test-exam.northgate-univ.example",
+      "risk": "high",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": null,
+        "cnames": [],
+        "is_live": true,
+        "ips": ["192.0.2.11"],
+        "http_status": 200,
+        "server_header": "Apache/2.4.52 (Ubuntu)",
+        "x_powered_by": "PHP/8.1.2",
+        "page_title": "Exam Sandbox",
+        "flags": ["EXPOSED_SENSITIVE_SUBDOMAIN", "SERVER_VERSION_DISCLOSURE"]
+      }
+    },
+    {
+      "id": "subdomain:mail.northgate-univ.example",
+      "type": "subdomain",
+      "label": "mail.northgate-univ.example",
+      "risk": "info",
+      "metadata": {
+        "source": "crt.sh",
+        "cname": null,
+        "cnames": [],
+        "is_live": true,
+        "ips": ["192.0.2.12"],
+        "http_status": 200,
+        "flags": []
+      }
+    },
+    {
+      "id": "ip:198.51.100.20",
+      "type": "ip",
+      "label": "198.51.100.20",
+      "risk": "info",
+      "metadata": {
+        "version": 4,
+        "country": "US",
+        "prefix": "198.51.100.0/24",
+        "is_cdn": true
+      }
+    },
+    {
+      "id": "ip:192.0.2.10",
+      "type": "ip",
+      "label": "192.0.2.10",
+      "risk": "info",
+      "metadata": {
+        "version": 4,
+        "country": "US",
+        "prefix": "192.0.2.0/24",
+        "is_cdn": false
+      }
+    },
+    {
+      "id": "ip:192.0.2.11",
+      "type": "ip",
+      "label": "192.0.2.11",
+      "risk": "info",
+      "metadata": {
+        "version": 4,
+        "country": "US",
+        "prefix": "192.0.2.0/24",
+        "is_cdn": false
+      }
+    },
+    {
+      "id": "ip:192.0.2.12",
+      "type": "ip",
+      "label": "192.0.2.12",
+      "risk": "info",
+      "metadata": {
+        "version": 4,
+        "country": "US",
+        "prefix": "192.0.2.0/24",
+        "is_cdn": false
+      }
+    },
+    {
+      "id": "asn:AS16509",
+      "type": "hosting",
+      "label": "Amazon CloudFront (AS16509)",
+      "risk": "info",
+      "metadata": {
+        "asn": "AS16509",
+        "org": "Amazon CloudFront",
+        "country": "US",
+        "is_cdn": true
+      }
+    },
+    {
+      "id": "asn:AS3792",
+      "type": "hosting",
+      "label": "Northgate Campus Network (AS3792)",
+      "risk": "info",
+      "metadata": {
+        "asn": "AS3792",
+        "org": "Northgate Campus Network",
+        "country": "US",
+        "is_cdn": false
+      }
+    },
+    {
+      "id": "cert:b9104f2a773c88e1",
+      "type": "ssl_cert",
+      "label": "InCommon RSA Server CA 2 (*.northgate-univ.example)",
+      "risk": "info",
+      "metadata": {
+        "subject_cn": "*.northgate-univ.example",
+        "issuer_cn": "InCommon RSA Server CA 2",
+        "issuer_org": "Internet2",
+        "valid_from": "2026-06-01T00:00:00Z",
+        "valid_to": "2027-06-01T00:00:00Z",
+        "days_until_expiry": 165,
+        "is_expired": false,
+        "is_self_signed": false,
+        "is_trusted": true,
+        "protocol_version": "TLSv1.3",
+        "cipher_suite": "TLS_AES_256_GCM_SHA384",
+        "san_domains": [
+          "northgate-univ.example",
+          "*.northgate-univ.example"
+        ],
+        "sha256_fingerprint": "b9104f2a773c88e10102030405060708090a0b0c0d0e0f101112131415161718"
+      }
+    },
+    {
+      "id": "cert:c2208a1f55d93104",
+      "type": "ssl_cert",
+      "label": "DigiCert TLS RSA4096 (portal.northgate-univ.example)",
+      "risk": "info",
+      "metadata": {
+        "subject_cn": "portal.northgate-univ.example",
+        "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "issuer_org": "DigiCert Inc",
+        "valid_from": "2026-09-15T00:00:00Z",
+        "valid_to": "2027-09-15T00:00:00Z",
+        "days_until_expiry": 271,
+        "is_expired": false,
+        "is_self_signed": false,
+        "is_trusted": true,
+        "protocol_version": "TLSv1.3",
+        "cipher_suite": "TLS_AES_128_GCM_SHA256",
+        "san_domains": [
+          "portal.northgate-univ.example",
+          "admissions.northgate-univ.example"
+        ],
+        "sha256_fingerprint": "c2208a1f55d931040102030405060708090a0b0c0d0e0f101112131415161718"
+      }
+    },
+    {
+      "id": "tech:apache",
+      "type": "technology",
+      "label": "Apache",
+      "risk": "info",
+      "metadata": {
+        "category": "Web Server",
+        "versions_seen": ["2.4.52"],
+        "confidence": "high",
+        "evidence": "header:server"
+      }
+    },
+    {
+      "id": "tech:php",
+      "type": "technology",
+      "label": "PHP",
+      "risk": "info",
+      "metadata": {
+        "category": "Backend / Runtime",
+        "versions_seen": ["8.1.2"],
+        "confidence": "high",
+        "evidence": "header:x-powered-by"
+      }
+    },
+    {
+      "id": "tech:react",
+      "type": "technology",
+      "label": "React",
+      "risk": "info",
+      "metadata": {
+        "category": "Frontend / JS",
+        "versions_seen": [],
+        "confidence": "medium",
+        "evidence": "html, script"
+      }
+    },
+    {
+      "id": "tech:bootstrap",
+      "type": "technology",
+      "label": "Bootstrap",
+      "risk": "info",
+      "metadata": {
+        "category": "Frontend / JS",
+        "versions_seen": [],
+        "confidence": "medium",
+        "evidence": "html"
+      }
+    },
+    {
+      "id": "tech:aws-cloudfront",
+      "type": "technology",
+      "label": "AWS CloudFront",
+      "risk": "info",
+      "metadata": {
+        "category": "CDN / WAF",
+        "versions_seen": [],
+        "confidence": "high",
+        "evidence": "header:x-amz-cf-pop"
+      }
+    },
+    {
+      "id": "tech:moodle",
+      "type": "technology",
+      "label": "Moodle",
+      "risk": "info",
+      "metadata": {
+        "category": "CMS / Platform",
+        "versions_seen": [],
+        "confidence": "high",
+        "evidence": "cookie:MoodleSession, html"
+      }
+    },
+    {
+      "id": "tech:nginx",
+      "type": "technology",
+      "label": "Nginx",
+      "risk": "info",
+      "metadata": {
+        "category": "Web Server",
+        "versions_seen": [],
+        "confidence": "high",
+        "evidence": "header:server"
+      }
+    },
+    {
+      "id": "tech:jquery",
+      "type": "technology",
+      "label": "jQuery",
+      "risk": "info",
+      "metadata": {
+        "category": "Frontend / JS",
+        "versions_seen": ["3.6.4"],
+        "confidence": "medium",
+        "evidence": "script"
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e_1", "source": "domain:northgate-univ.example", "target": "registrar:educause", "relation": "REGISTERED_WITH" },
+    { "id": "e_2", "source": "domain:northgate-univ.example", "target": "subdomain:portal.northgate-univ.example", "relation": "HAS_SUBDOMAIN" },
+    { "id": "e_3", "source": "domain:northgate-univ.example", "target": "subdomain:library.northgate-univ.example", "relation": "HAS_SUBDOMAIN" },
+    { "id": "e_4", "source": "domain:northgate-univ.example", "target": "subdomain:lms.northgate-univ.example", "relation": "HAS_SUBDOMAIN" },
+    { "id": "e_5", "source": "domain:northgate-univ.example", "target": "subdomain:admissions.northgate-univ.example", "relation": "HAS_SUBDOMAIN" },
+    { "id": "e_6", "source": "domain:northgate-univ.example", "target": "subdomain:test-exam.northgate-univ.example", "relation": "HAS_SUBDOMAIN" },
+    { "id": "e_7", "source": "domain:northgate-univ.example", "target": "subdomain:mail.northgate-univ.example", "relation": "HAS_SUBDOMAIN" },
+
+    { "id": "e_8", "source": "domain:northgate-univ.example", "target": "ip:192.0.2.10", "relation": "RESOLVES_TO" },
+    { "id": "e_9", "source": "domain:northgate-univ.example", "target": "ip:198.51.100.20", "relation": "RESOLVES_TO" },
+    { "id": "e_10", "source": "subdomain:portal.northgate-univ.example", "target": "ip:198.51.100.20", "relation": "RESOLVES_TO" },
+    { "id": "e_11", "source": "subdomain:admissions.northgate-univ.example", "target": "ip:198.51.100.20", "relation": "RESOLVES_TO" },
+    { "id": "e_12", "source": "subdomain:library.northgate-univ.example", "target": "ip:192.0.2.10", "relation": "RESOLVES_TO" },
+    { "id": "e_13", "source": "subdomain:lms.northgate-univ.example", "target": "ip:192.0.2.11", "relation": "RESOLVES_TO" },
+    { "id": "e_14", "source": "subdomain:test-exam.northgate-univ.example", "target": "ip:192.0.2.11", "relation": "RESOLVES_TO" },
+    { "id": "e_15", "source": "subdomain:mail.northgate-univ.example", "target": "ip:192.0.2.12", "relation": "RESOLVES_TO" },
+
+    { "id": "e_16", "source": "ip:198.51.100.20", "target": "asn:AS16509", "relation": "HOSTED_BY" },
+    { "id": "e_17", "source": "ip:192.0.2.10", "target": "asn:AS3792", "relation": "HOSTED_BY" },
+    { "id": "e_18", "source": "ip:192.0.2.11", "target": "asn:AS3792", "relation": "HOSTED_BY" },
+    { "id": "e_19", "source": "ip:192.0.2.12", "target": "asn:AS3792", "relation": "HOSTED_BY" },
+
+    { "id": "e_20", "source": "domain:northgate-univ.example", "target": "cert:b9104f2a773c88e1", "relation": "SECURED_BY" },
+    { "id": "e_21", "source": "subdomain:library.northgate-univ.example", "target": "cert:b9104f2a773c88e1", "relation": "SECURED_BY" },
+    { "id": "e_22", "source": "subdomain:lms.northgate-univ.example", "target": "cert:b9104f2a773c88e1", "relation": "SECURED_BY" },
+    { "id": "e_23", "source": "subdomain:test-exam.northgate-univ.example", "target": "cert:b9104f2a773c88e1", "relation": "SECURED_BY" },
+    { "id": "e_24", "source": "subdomain:portal.northgate-univ.example", "target": "cert:c2208a1f55d93104", "relation": "SECURED_BY" },
+    { "id": "e_25", "source": "subdomain:admissions.northgate-univ.example", "target": "cert:c2208a1f55d93104", "relation": "SECURED_BY" },
+
+    { "id": "e_26", "source": "domain:northgate-univ.example", "target": "tech:apache", "relation": "USES_TECH" },
+    { "id": "e_27", "source": "domain:northgate-univ.example", "target": "tech:bootstrap", "relation": "USES_TECH" },
+    { "id": "e_28", "source": "domain:northgate-univ.example", "target": "tech:jquery", "relation": "USES_TECH" },
+    { "id": "e_29", "source": "subdomain:portal.northgate-univ.example", "target": "tech:react", "relation": "USES_TECH" },
+    { "id": "e_30", "source": "subdomain:portal.northgate-univ.example", "target": "tech:aws-cloudfront", "relation": "USES_TECH" },
+    { "id": "e_31", "source": "subdomain:admissions.northgate-univ.example", "target": "tech:aws-cloudfront", "relation": "USES_TECH" },
+    { "id": "e_32", "source": "subdomain:lms.northgate-univ.example", "target": "tech:moodle", "relation": "USES_TECH" },
+    { "id": "e_33", "source": "subdomain:lms.northgate-univ.example", "target": "tech:php", "relation": "USES_TECH" },
+    { "id": "e_34", "source": "subdomain:library.northgate-univ.example", "target": "tech:nginx", "relation": "USES_TECH" }
+  ],
+  "findings": [
+    {
+      "id": "f_1",
+      "rule_id": "EXPOSED_SENSITIVE_SUBDOMAIN",
+      "severity": "high",
+      "points": 15,
+      "node_id": "subdomain:test-exam.northgate-univ.example",
+      "title": "Exposed Non-Production Testing Subdomain",
+      "description": "Live subdomain test-exam.northgate-univ.example contains sensitive keyword 'test' and resolves publicly on campus infrastructure.",
+      "remediation": "Restrict test-exam.northgate-univ.example behind campus VPN or single sign-on authentication."
+    },
+    {
+      "id": "f_2",
+      "rule_id": "SERVER_VERSION_DISCLOSURE",
+      "severity": "medium",
+      "points": 10,
+      "node_id": "subdomain:test-exam.northgate-univ.example",
+      "title": "Software Version Disclosed in HTTP Headers",
+      "description": "Host test-exam.northgate-univ.example exposes Apache/2.4.52 and PHP/8.1.2 version tokens in HTTP headers.",
+      "remediation": "Set ServerTokens Prod in Apache and expose_php = Off to hide exact server versions."
+    },
+    {
+      "id": "f_3",
+      "rule_id": "MISSING_EMAIL_SECURITY",
+      "severity": "medium",
+      "points": 5,
+      "node_id": "domain:northgate-univ.example",
+      "title": "Missing DMARC Email Policy Record",
+      "description": "Domain northgate-univ.example has SPF configured but lacks a DMARC TXT record at _dmarc.northgate-univ.example.",
+      "remediation": "Publish an explicit DMARC policy TXT record to prevent university domain spoofing."
+    },
+    {
+      "id": "f_4",
+      "rule_id": "MISSING_SECURITY_HEADERS",
+      "severity": "low",
+      "points": 10,
+      "node_id": "domain:northgate-univ.example",
+      "title": "Missing Browser Transport or XSS Security Headers",
+      "description": "Root domain northgate-univ.example response omits Strict-Transport-Security (HSTS) and Content-Security-Policy (CSP).",
+      "remediation": "Configure HSTS and a Content-Security-Policy header on the university web gateway."
+    }
+  ]
+}
