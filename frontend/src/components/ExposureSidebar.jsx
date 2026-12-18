@@ -15,6 +15,7 @@ export default function ExposureSidebar({
   onChangeTab,
   onFocusNode,
   onJumpToNode,
+  onSelectFinding,
 }) {
   if (!scanResult) {
     return (
@@ -112,7 +113,7 @@ export default function ExposureSidebar({
                     key={finding.id}
                     type="button"
                     className={`finding-card ${isSelected ? "selected" : ""}`}
-                    onClick={() => onJumpToNode?.(finding.node_id)}
+                    onClick={() => (onSelectFinding || onJumpToNode)?.(finding.node_id)}
                   >
                     <div className="finding-top">
                       <span className={`risk-badge risk-${finding.severity}`}>

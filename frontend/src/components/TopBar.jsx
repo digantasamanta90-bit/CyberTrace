@@ -34,14 +34,27 @@ export default function TopBar({
 
   return (
     <header className="top-bar">
-      <div className="brand-group">
-        <div className="brand-logo" aria-hidden="true">
-          <Radar size={20} />
+      <div className="top-bar-brand-row">
+        <div className="brand-group">
+          <div className="brand-logo" aria-hidden="true">
+            <Radar size={20} />
+          </div>
+          <div>
+            <div className="brand-title">CyberTrace</div>
+            <div className="brand-subtitle">Digital Footprint Explorer</div>
+          </div>
         </div>
-        <div>
-          <div className="brand-title">CyberTrace</div>
-          <div className="brand-subtitle">Digital Footprint Explorer</div>
-        </div>
+
+        <button
+          type="button"
+          className="health-pill health-pill-mobile"
+          onClick={onRefreshHealth}
+          title="Click to refresh gateway and recon engine health"
+        >
+          <span className={`status-dot ${statusClass}`} />
+          <span>{isPythonReady ? "Engine Ready" : isGatewayOk ? "Demo Mode" : "Offline"}</span>
+          <RefreshCw size={12} />
+        </button>
       </div>
 
       <div className="top-controls">
@@ -99,7 +112,7 @@ export default function TopBar({
 
         <button
           type="button"
-          className="health-pill"
+          className="health-pill health-pill-desktop"
           onClick={onRefreshHealth}
           title="Click to refresh gateway and recon engine health"
         >

@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { AlertTriangle, CheckCircle2, Loader2, X, XCircle } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Loader2,
+  X,
+  XCircle,
+} from "lucide-react";
 
 const STAGES = [
   { key: "root_discovery", label: "Wave 1: DNS, RDAP & Subdomains" },
@@ -21,6 +29,7 @@ export default function ScanProgressTracker({
   onDismissError,
 }) {
   const [warningsExpanded, setWarningsExpanded] = useState(false);
+  const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
 
   const hasVisibleWarnings = !warningsDismissed && warnings && warnings.length > 0;
   const shouldRender = isScanning || Boolean(error) || hasVisibleWarnings || percent > 0;
@@ -37,6 +46,7 @@ export default function ScanProgressTracker({
     done: 2,
   };
   const currentIdx = stageRank[stage] ?? -1;
+  const isCompleted = !isScanning && percent === 100 && !error;
 
   const visibleWarnings =
     hasVisibleWarnings && !warningsExpanded && warnings.length > 2
@@ -44,9 +54,45 @@ export default function ScanProgressTracker({
       : warnings;
 
   return (
-    <section className="tracker-container" aria-label="Scan progress and status">
+    <section
+      className={`tracker-container ${isCompleted ? "tracker-completed" : ""} ${mobileDetailsOpen ? "mobile-details-open" : ""}`}
+      aria-label="Scan progress and status"
+    >
+      {/* Mobile-only compact summary row when scan completes (hidden on desktop) */}
+      {isCompleted && (
+        <div className="tracker-compact-row">
+          <div className="tracker-compact-left">
+            <CheckCircle2 size={15} color="#10B981" style={{ flexShrink: 0 }} />
+            <span>{message || "Scan complete"}</span>
+            {isCached && <span className="mode-badge cached">Cached</span>}
+          </div>
+
+          <div className="tracker-compact-right">
+            {hasVisibleWarnings && (
+              <button
+                type="button"
+                className="compact-warn-pill"
+                onClick={() => setMobileDetailsOpen((v) => !v)}
+              >
+                <AlertTriangle size={12} />
+                <span>{warnings.length}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="compact-details-btn"
+              onClick={() => setMobileDetailsOpen((v) => !v)}
+              aria-expanded={mobileDetailsOpen}
+            >
+              <span>{mobileDetailsOpen ? "Hide" : "Details"}</span>
+              {mobileDetailsOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+            </button>
+          </div>
+        </div>
+      )}
+
       {(isScanning || percent > 0) && (
-        <>
+        <div className="tracker-full-body">
           <div className="tracker-header">
             <div className="tracker-steps">
               {STAGES.map((item, idx) => {
@@ -94,7 +140,7 @@ export default function ScanProgressTracker({
               </div>
             )}
           </div>
-        </>
+        </div>
       )}
 
       {error && (
@@ -115,7 +161,7 @@ export default function ScanProgressTracker({
       )}
 
       {hasVisibleWarnings && (
-        <div className="banner banner-warn">
+        <div className="banner banner-warn tracker-warnings-banner">
           <div style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", flex: 1 }}>
             <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: "1px" }} />
             <div>

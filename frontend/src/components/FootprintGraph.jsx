@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
+import { ArrowRight, Layers } from "lucide-react";
 
 import {
   ALL_NODE_TYPES,
@@ -23,6 +24,7 @@ export default function FootprintGraph({
   selectedNodeId = null,
   focusRequest = null,
   onSelectNode,
+  onOpenInspector,
   visibleTypes = DEFAULT_VISIBLE_TYPES,
   riskOnly = false,
 }) {
@@ -44,6 +46,7 @@ export default function FootprintGraph({
   onSelectNodeRef.current = onSelectNode;
 
   const [tooltip, setTooltip] = useState(null);
+  const [mobileLegendOpen, setMobileLegendOpen] = useState(false);
 
   const activeTypeSet = useMemo(() => {
     if (visibleTypes instanceof Set) return visibleTypes;
@@ -79,7 +82,47 @@ export default function FootprintGraph({
     [scanResult, visibleNodeIds],
   );
 
-  // Effect 1: Build simulation & SVG DOM ONLY when scanResult or visibleTypes changes
+  const selectedNode = useMemo(
+    () => (scanResult?.nodes ?? []).find((n) => n.id === selectedNodeId) ?? null,
+    [scanResult, selectedNodeId],
+  );
+
+  const handleFitToScreen = useCallback((duration = 450) => {
+    const svgEl = svgRef.current;
+    const viewportG = viewportRef.current;
+    const zoomBehavior = zoomRef.current;
+    if (!svgEl || !viewportG || !zoomBehavior) return;
+
+    const bbox = viewportG.node()?.getBBox();
+    if (!bbox || bbox.width === 0 || bbox.height === 0) return;
+
+    const { width, height } = sizeRef.current;
+    const padding = width < 520 ? 28 : 48;
+    const scale = Math.max(
+      0.2,
+      Math.min(
+        1.8,
+        Math.min(
+          (width - padding * 2) / bbox.width,
+          (height - padding * 2) / bbox.height,
+        ),
+      ),
+    );
+    const tx = width / 2 - (bbox.x + bbox.width / 2) * scale;
+    const ty = height / 2 - (bbox.y + bbox.height / 2) * scale;
+    const transform = d3.zoomIdentity.translate(tx, ty).scale(scale);
+
+    if (duration <= 0) {
+      d3.select(svgEl).call(zoomBehavior.transform, transform);
+    } else {
+      d3.select(svgEl)
+        .transition()
+        .duration(duration)
+        .call(zoomBehavior.transform, transform);
+    }
+  }, []);
+
+  // Effect 1: Build simulation & SVG DOM ONLY when scanResult or visibleNodeIds changes
   useEffect(() => {
     const svgEl = svgRef.current;
     const containerEl = containerRef.current;
@@ -98,7 +141,6 @@ export default function FootprintGraph({
       .attr("height", height);
     svgSel.selectAll("*").remove();
 
-    // Clone nodes & edges so D3 never mutates React state
     const nodes = (scanResult.nodes ?? [])
       .filter((n) => visibleNodeIds.has(n.id))
       .map((n) => {
@@ -130,7 +172,6 @@ export default function FootprintGraph({
       degreeMap.set(e.target, (degreeMap.get(e.target) || 0) + 1);
     }
 
-    // SVG defs: arrowheads & domain glow filter
     const defs = svgSel.append("defs");
 
     const addMarker = (id, color) => {
@@ -166,7 +207,6 @@ export default function FootprintGraph({
     feMerge.append("feMergeNode").attr("in", "coloredBlur");
     feMerge.append("feMergeNode").attr("in", "SourceGraphic");
 
-    // Viewport container for zoom/pan
     const viewportG = svgSel.append("g").attr("class", "graph-viewport");
     viewportRef.current = viewportG;
 
@@ -180,12 +220,10 @@ export default function FootprintGraph({
     zoomRef.current = zoomBehavior;
     svgSel.call(zoomBehavior);
 
-    // Click empty background to clear selection
     svgSel.on("click", () => {
       onSelectNodeRef.current?.(null);
     });
 
-    // Layers: edges -> edge labels -> nodes
     const edgesLayer = viewportG.append("g").attr("class", "edges-layer");
     const edgeLabelsLayer = viewportG.append("g").attr("class", "edge-labels-layer");
     const nodesLayer = viewportG.append("g").attr("class", "nodes-layer");
@@ -222,7 +260,6 @@ export default function FootprintGraph({
 
     nodeSelRef.current = nodeSel;
 
-    // Outer selection ring (controlled imperatively by Effect 2)
     nodeSel
       .append("circle")
       .attr("class", "selection-ring")
@@ -232,7 +269,6 @@ export default function FootprintGraph({
       .attr("stroke-width", 2.2)
       .attr("opacity", 0);
 
-    // Pinned indicator ring (dashed)
     nodeSel
       .append("circle")
       .attr("class", "pin-ring")
@@ -243,7 +279,6 @@ export default function FootprintGraph({
       .attr("stroke-dasharray", "3 2.5")
       .attr("opacity", 0);
 
-    // Render distinct shape per entity type
     nodeSel.each(function renderShape(d) {
       const group = d3.select(this);
       const meta = getNodeMeta(d.type);
@@ -289,7 +324,6 @@ export default function FootprintGraph({
           .attr("stroke-width", 1.2);
       }
 
-      // Centered minimal glyph
       group
         .append("text")
         .attr("class", "node-glyph")
@@ -298,7 +332,6 @@ export default function FootprintGraph({
         .attr("font-size", meta.glyph.length > 2 ? "7.5px" : "9.5px")
         .text(meta.glyph);
 
-      // Crisp truncated label underneath
       group
         .append("text")
         .attr("class", "node-label")
@@ -307,7 +340,6 @@ export default function FootprintGraph({
         .text(truncateLabel(d.label, 24));
     });
 
-    // Spotlight helper shared between hover and selection Effect 2
     const applySpotlight = (targetId, { showEdgeLabels = false } = {}) => {
       if (!targetId || !nodeMap.has(targetId)) {
         nodeSel.attr("opacity", 1);
@@ -346,7 +378,6 @@ export default function FootprintGraph({
 
     applySpotlightRef.current = applySpotlight;
 
-    // Force Simulation
     const simulation = d3
       .forceSimulation(nodes)
       .force(
@@ -413,10 +444,20 @@ export default function FootprintGraph({
         simulation.tick();
       }
       updatePositions();
+      if (width <= 640) {
+        handleFitToScreen(0);
+      }
       simulation.alpha(0.35).restart();
+    } else if (width <= 640) {
+      simulation.stop();
+      for (let i = 0; i < 25; i += 1) {
+        simulation.tick();
+      }
+      updatePositions();
+      handleFitToScreen(0);
+      simulation.alpha(0.2).restart();
     }
 
-    // Drag-to-pin behavior (distinguishes click vs real drag)
     let dragStartX = 0;
     let dragStartY = 0;
     let didDrag = false;
@@ -453,7 +494,6 @@ export default function FootprintGraph({
 
     nodeSel.call(dragBehavior);
 
-    // Double-click node to unpin
     nodeSel.on("dblclick", function onDblClick(event, d) {
       event.stopPropagation();
       d.fx = null;
@@ -468,13 +508,11 @@ export default function FootprintGraph({
       }, 300);
     });
 
-    // Click-to-inspect
     nodeSel.on("click", (event, d) => {
       event.stopPropagation();
       onSelectNodeRef.current?.(d.id);
     });
 
-    // Hover spotlight + floating HTML tooltip
     nodeSel
       .on("mouseenter", (event, d) => {
         applySpotlight(d.id, { showEdgeLabels: true });
@@ -507,7 +545,6 @@ export default function FootprintGraph({
         applySpotlight(selectedNodeIdRef.current, { showEdgeLabels: false });
       });
 
-    // Apply initial selection state if already present
     if (selectedNodeIdRef.current) {
       nodeSel
         .select(".selection-ring")
@@ -515,7 +552,6 @@ export default function FootprintGraph({
       applySpotlight(selectedNodeIdRef.current, { showEdgeLabels: false });
     }
 
-    // ResizeObserver for crisp responsive SVG sizing
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const w = entry.contentRect.width;
@@ -533,7 +569,7 @@ export default function FootprintGraph({
       resizeObserver.disconnect();
       simulation.stop();
     };
-  }, [scanResult, visibleNodeIds]);
+  }, [scanResult, visibleNodeIds, handleFitToScreen]);
 
   // Effect 2: Selection highlighting WITHOUT restarting simulation
   useEffect(() => {
@@ -568,7 +604,6 @@ export default function FootprintGraph({
       .call(zoomBehavior.transform, transform);
   }, [focusRequest]);
 
-  // Floating toolbar handlers
   const handleZoomIn = useCallback(() => {
     if (!svgRef.current || !zoomRef.current) return;
     d3.select(svgRef.current)
@@ -585,36 +620,6 @@ export default function FootprintGraph({
       .call(zoomRef.current.scaleBy, 1 / 1.3);
   }, []);
 
-  const handleFitToScreen = useCallback(() => {
-    const svgEl = svgRef.current;
-    const viewportG = viewportRef.current;
-    const zoomBehavior = zoomRef.current;
-    if (!svgEl || !viewportG || !zoomBehavior) return;
-
-    const bbox = viewportG.node()?.getBBox();
-    if (!bbox || bbox.width === 0 || bbox.height === 0) return;
-
-    const { width, height } = sizeRef.current;
-    const padding = 48;
-    const scale = Math.max(
-      0.25,
-      Math.min(
-        1.8,
-        Math.min(
-          (width - padding * 2) / bbox.width,
-          (height - padding * 2) / bbox.height,
-        ),
-      ),
-    );
-    const tx = width / 2 - (bbox.x + bbox.width / 2) * scale;
-    const ty = height / 2 - (bbox.y + bbox.height / 2) * scale;
-
-    d3.select(svgEl)
-      .transition()
-      .duration(450)
-      .call(zoomBehavior.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
-  }, []);
-
   const handleResetLayout = useCallback(() => {
     const simulation = simulationRef.current;
     if (simulation && nodeSelRef.current) {
@@ -626,7 +631,7 @@ export default function FootprintGraph({
       nodeSelRef.current.select(".pin-ring").attr("opacity", 0);
       simulation.alpha(0.65).restart();
     }
-    handleFitToScreen();
+    handleFitToScreen(450);
   }, [handleFitToScreen]);
 
   const modeLabel =
@@ -652,19 +657,56 @@ export default function FootprintGraph({
             {totalVisibleNodes} nodes · {totalVisibleEdges} edges
           </span>
         </div>
-        <div className="graph-info-hint">
+        <div className="graph-info-hint desktop-only-hint">
           Scroll to zoom · Drag to pin · Double-click to unpin
+        </div>
+        <div className="graph-info-hint mobile-only-hint">
+          Pinch to zoom · Drag to pan · Tap node to inspect
         </div>
       </div>
 
-      {/* Bottom-left entity legend */}
-      <GraphLegend typeCounts={typeCounts} />
+      {/* Bottom-left entity legend (always visible on desktop, toggleable on mobile) */}
+      <div className={`legend-wrapper ${mobileLegendOpen ? "mobile-open" : ""}`}>
+        <GraphLegend typeCounts={typeCounts} />
+      </div>
+
+      <button
+        type="button"
+        className="mobile-legend-toggle"
+        onClick={() => setMobileLegendOpen((v) => !v)}
+        aria-expanded={mobileLegendOpen}
+        title="Toggle entity legend"
+      >
+        <Layers size={14} />
+        <span>Legend</span>
+      </button>
+
+      {/* Mobile selected-node quick-inspect pill */}
+      {selectedNode && onOpenInspector && (
+        <button
+          type="button"
+          className="mobile-inspect-pill"
+          onClick={onOpenInspector}
+        >
+          <span
+            className="kpi-dot"
+            style={{ backgroundColor: getNodeMeta(selectedNode.type).fill }}
+          />
+          <span className="mono mobile-inspect-label">{selectedNode.label}</span>
+          <span className={`risk-badge risk-${selectedNode.risk}`}>
+            {selectedNode.risk}
+          </span>
+          <span className="mobile-inspect-cta">
+            Inspect <ArrowRight size={12} />
+          </span>
+        </button>
+      )}
 
       {/* Bottom-right viewport controls */}
       <GraphToolbar
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
-        onFitToScreen={handleFitToScreen}
+        onFitToScreen={() => handleFitToScreen(450)}
         onResetLayout={handleResetLayout}
       />
 

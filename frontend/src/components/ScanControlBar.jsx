@@ -66,19 +66,21 @@ export default function ScanControlBar({
           />
         </div>
 
-        <label className="checkbox-label">
-          <input
-            type="checkbox"
-            checked={forceRefresh}
-            onChange={(e) => onForceRefreshChange(e.target.checked)}
-            disabled={isScanning}
-          />
-          <span>Bypass Cache</span>
-        </label>
+        <div className="scan-form-actions">
+          <label className="checkbox-label">
+            <input
+              type="checkbox"
+              checked={forceRefresh}
+              onChange={(e) => onForceRefreshChange(e.target.checked)}
+              disabled={isScanning}
+            />
+            <span>Bypass Cache</span>
+          </label>
 
-        <button type="submit" className="btn btn-primary" disabled={isScanning}>
-          {isScanning ? "Scanning..." : "Trace Footprint"}
-        </button>
+          <button type="submit" className="btn btn-primary" disabled={isScanning}>
+            {isScanning ? "Scanning..." : "Trace Footprint"}
+          </button>
+        </div>
 
         {validationHint && <span className="inline-hint">{validationHint}</span>}
       </form>

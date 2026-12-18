@@ -56,6 +56,7 @@ export default function App() {
   const [visibleTypes, setVisibleTypes] = useState(() => new Set(ALL_NODE_TYPES));
   const [riskOnly, setRiskOnly] = useState(false);
   const [sidebarTab, setSidebarTab] = useState("exposure");
+  const [mobilePane, setMobilePane] = useState("graph");
   const [isExportingPng, setIsExportingPng] = useState(false);
   const [exportNotice, setExportNotice] = useState("");
 
@@ -73,6 +74,7 @@ export default function App() {
     setVisibleTypes(new Set(ALL_NODE_TYPES));
     setRiskOnly(false);
     setSidebarTab("exposure");
+    setMobilePane("graph");
     setSelectedNodeId(null);
     setFocusRequest(null);
     setExportNotice("");
@@ -145,6 +147,22 @@ export default function App() {
       triggerFocusCamera(nodeId, filterChanged ? 65 : 0);
     },
     [scanResult, visibleTypes, riskOnly, triggerFocusCamera],
+  );
+
+  const handleFindingJump = useCallback(
+    (nodeId) => {
+      handleJumpToNode(nodeId);
+      setMobilePane("graph");
+    },
+    [handleJumpToNode],
+  );
+
+  const handleFocusFromInspector = useCallback(
+    (nodeId) => {
+      setMobilePane("graph");
+      triggerFocusCamera(nodeId, 50);
+    },
+    [triggerFocusCamera],
   );
 
   // Clear selectedNodeId if filters hide the selected node
@@ -432,7 +450,40 @@ export default function App() {
         onDismissError={() => setScanError("")}
       />
 
-      <main className="workspace-main">
+      {scanResult && (
+        <nav className="mobile-view-tabs" aria-label="Mobile workspace view switcher">
+          <button
+            type="button"
+            className={`mobile-view-tab ${mobilePane === "graph" ? "active" : ""}`}
+            onClick={() => setMobilePane("graph")}
+          >
+            Graph ({scanResult.nodes?.length ?? 0})
+          </button>
+          <button
+            type="button"
+            className={`mobile-view-tab ${mobilePane === "exposure" ? "active" : ""}`}
+            onClick={() => {
+              setMobilePane("exposure");
+              setSidebarTab("exposure");
+            }}
+          >
+            Exposure ({scanResult.findings?.length ?? 0})
+          </button>
+          <button
+            type="button"
+            className={`mobile-view-tab ${mobilePane === "inspector" ? "active" : ""}`}
+            onClick={() => {
+              setMobilePane("inspector");
+              setSidebarTab("inspector");
+            }}
+          >
+            Inspector
+            {selectedNodeId && <span className="tab-dot" aria-hidden="true" />}
+          </button>
+        </nav>
+      )}
+
+      <main className={`workspace-main ${scanResult && mobilePane !== "graph" ? "mobile-show-sidebar" : "mobile-show-graph"}`}>
         <ErrorBoundary onReset={handleResetWorkspace}>
           <div className="stage-column">
             {scanResult && (
@@ -458,6 +509,10 @@ export default function App() {
                 selectedNodeId={selectedNodeId}
                 focusRequest={focusRequest}
                 onSelectNode={handleSelectNodeFromGraph}
+                onOpenInspector={() => {
+                  setSidebarTab("inspector");
+                  setMobilePane("inspector");
+                }}
                 visibleTypes={visibleTypes}
                 riskOnly={riskOnly}
               />
@@ -474,9 +529,13 @@ export default function App() {
             scanResult={scanResult}
             selectedNodeId={selectedNodeId}
             activeTab={sidebarTab}
-            onChangeTab={setSidebarTab}
-            onFocusNode={(nodeId) => triggerFocusCamera(nodeId, 0)}
+            onChangeTab={(tab) => {
+              setSidebarTab(tab);
+              setMobilePane(tab);
+            }}
+            onFocusNode={handleFocusFromInspector}
             onJumpToNode={handleJumpToNode}
+            onSelectFinding={handleFindingJump}
           />
         </ErrorBoundary>
       </main>

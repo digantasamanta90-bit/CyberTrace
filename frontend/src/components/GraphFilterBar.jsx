@@ -5,6 +5,7 @@ import {
   Image as ImageIcon,
   RotateCcw,
   Search,
+  SlidersHorizontal,
   X,
 } from "lucide-react";
 
@@ -53,6 +54,7 @@ export default function GraphFilterBar({
 }) {
   const [query, setQuery] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const searchWrapRef = useRef(null);
 
   const typeCounts = useMemo(() => {
@@ -75,6 +77,9 @@ export default function GraphFilterBar({
     (t) => t !== "domain" && !visibleTypes.has(t),
   );
   const filtersModified = riskOnly || hasHiddenLayer;
+  const activeLayerCount = ALL_NODE_TYPES.filter(
+    (t) => t === "domain" || visibleTypes.has(t),
+  ).length;
 
   const handlePickResult = (node) => {
     setDropdownOpen(false);
@@ -95,7 +100,11 @@ export default function GraphFilterBar({
 
   return (
     <div className="filter-bar">
-      <div className="filter-pills-group" role="group" aria-label="Entity layer filters">
+      <div
+        className={`filter-pills-group ${mobileFiltersOpen ? "mobile-open" : ""}`}
+        role="group"
+        aria-label="Entity layer filters"
+      >
         {ALL_NODE_TYPES.map((type) => {
           const meta = NODE_TYPE_META[type];
           const isRoot = type === "domain";
@@ -211,6 +220,17 @@ export default function GraphFilterBar({
           )}
         </div>
 
+        <button
+          type="button"
+          className={`btn-compact mobile-filter-toggle ${filtersModified ? "modified" : ""}`}
+          onClick={() => setMobileFiltersOpen((v) => !v)}
+          aria-expanded={mobileFiltersOpen}
+          title="Toggle entity layer filters"
+        >
+          <SlidersHorizontal size={14} />
+          <span>Filters ({activeLayerCount}/7)</span>
+        </button>
+
         <div className="export-btn-group">
           <button
             type="button"
@@ -219,7 +239,8 @@ export default function GraphFilterBar({
             title="Download full scan report as JSON"
           >
             <FileJson size={14} />
-            <span>Export JSON</span>
+            <span className="export-label-full">Export JSON</span>
+            <span className="export-label-short">JSON</span>
           </button>
           <button
             type="button"
@@ -229,7 +250,12 @@ export default function GraphFilterBar({
             title="Download graph snapshot as PNG"
           >
             <ImageIcon size={14} />
-            <span>{isExportingPng ? "Exporting..." : "Export PNG"}</span>
+            <span className="export-label-full">
+              {isExportingPng ? "Exporting..." : "Export PNG"}
+            </span>
+            <span className="export-label-short">
+              {isExportingPng ? "..." : "PNG"}
+            </span>
           </button>
         </div>
       </div>
