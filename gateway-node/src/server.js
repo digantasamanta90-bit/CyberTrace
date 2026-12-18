@@ -25,7 +25,7 @@ export function createApp({
   rateLimitDisabled = process.env.NODE_ENV === "test",
 } = {}) {
   const app = express();
-
+  app.set("trust proxy", 1);
   const cache = createScanCache({ dbPath: cacheDbPath, ttlHours: cacheTtlHours });
   cache.initCache();
   cache.clearExpiredScans();

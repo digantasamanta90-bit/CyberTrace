@@ -11,7 +11,7 @@ const REPO_ROOT = path.resolve(GATEWAY_ROOT, "..");
 dotenv.config({ path: path.join(REPO_ROOT, ".env") });
 
 export const config = {
-  nodePort: Number(process.env.NODE_PORT) || 4000,
+  nodePort: Number(process.env.PORT || process.env.NODE_PORT) || 4000,
   pythonReconUrl: process.env.PYTHON_RECON_URL || "http://127.0.0.1:8000",
   frontendOrigin: process.env.FRONTEND_ORIGIN || "http://localhost:5173",
   cacheTtlHours: Number(process.env.CACHE_TTL_HOURS) || 24,

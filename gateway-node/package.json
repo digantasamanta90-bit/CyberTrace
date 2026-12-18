@@ -16,5 +16,9 @@
     "express": "^4.21.2",
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0"
+  },
+  "engines": {
+  "node": ">=22.13.0"
   }
+  
 }
